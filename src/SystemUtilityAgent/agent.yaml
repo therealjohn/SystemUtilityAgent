@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/microsoft/AgentSchema/refs/heads/main/schemas/v1.0/ContainerAgent.yaml
+
+kind: hosted
+name: SystemUtilityAgent
+description: |-
+    System Utility Agent (cross-OS, container-aware) — NO local files required.
+
+    Tools included (per your request):
+    - capability_report
+    - system_info
+    - resource_snapshot
+    - list_processes
+    - process_details
+    - check_port
+    - dns_lookup
+    - list_environment_variables
+metadata:
+    authors:
+        - mengla
+    example:
+        - content: What is the current value of AZURE_AI_MODEL_DEPLOYMENT_NAME?
+          role: user
+    tags:
+        - example
+        - learning
+protocols:
+    - protocol: responses
+      version: v1
+environment_variables:
+    - name: AZURE_AI_PROJECT_ENDPOINT
+      value: ${AZURE_AI_PROJECT_ENDPOINT}
+    - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
+      value: gpt-5
+    - name: AGENT_MAX_TURNS
+      value: "10"
+    - name: AGENT_CHAT_HISTORY_LENGTH
+      value: "20"
